@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060810">
+<title>Scalp Framework · Step Index · V25 · V50</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Cabinet+Grotesk:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════════ */
+:root {
+  /* Base palette — deep navy-black */
+  --ink:      #060810;
+  --ink2:     #0d1120;
+  --ink3:     #141926;
+  --ink4:     #1c2435;
+  --ink5:     #232d42;
+
+  /* Borders */
+  --line:     rgba(255,255,255,0.06);
+  --line2:    rgba(255,255,255,0.11);
+  --line3:    rgba(255,255,255,0.18);
+
+  /* Text */
+  --t0: #f0f4ff;
+  --t1: #8fa3c4;
+  --t2: #4d647e;
+  --t3: #2a3d55;
+
+  /* Accent — electric cyan-green */
+  --go:   #00ffa3;   /* primary accent */
+  --go2:  #00cc82;   /* dimmer */
+  --go-g: rgba(0,255,163,0.08);
+  --go-b: rgba(0,255,163,0.22);
+
+  /* Blue */
+  --sky:   #4db8ff;
+  --sky-g: rgba(77,184,255,0.08);
+  --sky-b: rgba(77,184,255,0.22);
+
+  /* Amber */
+  --fire:   #ffb930;
+  --fire-g: rgba(255,185,48,0.08);
+  --fire-b: rgba(255,185,48,0.22);
+
+  /* Red */
+  --stop:   #ff4d6a;
+  --stop-g: rgba(255,77,106,0.08);
+  --stop-b: rgba(255,77,106,0.22);
+
+  /* Type */
+  --mono:    'Space Mono', monospace;
+  --display: 'Cabinet Grotesk', sans-serif;
+  --serif:   'Instrument Serif', serif;
+
+  /* Spacing */
+  --gap: 12px;
+  --r:   10px;
+  --r2:  16px;
+}
+
+/* ═══════════════════════════════════════════
+   RESET + BASE
+═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--ink);
+  color: var(--t0);
+  font-family: var(--display);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--ink5); border-radius: 4px; }
+
+/* ═══════════════════════════════════════════
+   LAYOUT SHELL
+═══════════════════════════════════════════ */
+.shell {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: 100vh;
+  height: 100vh;
+}
+
+/* ═══════════════════════════════════════════
+   SIDEBAR
+═══════════════════════════════════════════ */
+.sidebar {
+  background: var(--ink2);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+}
+
+.sidebar-header {
+  padding: 28px 20px 22px;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.brand-diamond {
+  width: 8px; height: 8px;
+  background: var(--go);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  box-shadow: 0 0 12px var(--go-b);
+}
+.brand-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .2em;
+  color: var(--go);
+  text-transform: uppercase;
+}
+
+.sidebar-title {
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--t0);
+  line-height: 1.2;
+  margin-bottom: 5px;
+  letter-spacing: -.3px;
+}
+
+.sidebar-sub {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--t2);
+  letter-spacing: .08em;
+}
+
+/* Nav */
+.nav {
+  padding: 14px 10px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+}
+
+.nav-section {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .2em;
+  color: var(--t3);
+  text-transform: uppercase;
+  padding: 14px 12px 5px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r);
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: none;
+  text-align: left;
+  width: 100%;
+  transition: all .15s;
+  color: var(--t1);
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 500;
+}
+.nav-item:hover {
+  background: var(--ink3);
+  color: var(--t0);
+}
+.nav-item.active {
+  background: var(--go-g);
+  color: var(--go);
+  border-color: var(--go-b);
+}
+
+.nav-pip {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+  opacity: .5;
+  transition: opacity .15s;
+}
+.nav-item.active .nav-pip { opacity: 1; box-shadow: 0 0 6px currentColor; }
+
+.sidebar-footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--t3);
+  letter-spacing: .06em;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════
+   MOBILE TOP BAR (hidden on desktop)
+═══════════════════════════════════════════ */
+.mobile-bar {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 56px;
+  background: rgba(6,8,16,0.95);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 200;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+}
+
+.mobile-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mobile-title {
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--t0);
+}
+
+/* Hamburger */
+.hamburger {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: var(--ink3);
+  border: 1px solid var(--line2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  transition: background .15s;
+}
+.hamburger:hover { background: var(--ink4); }
+.hamburger span {
+  display: block;
+  width: 16px; height: 1.5px;
+  background: var(--t1);
+  border-radius: 2px;
+  transition: all .2s;
+}
+
+/* Mobile drawer overlay */
+.drawer-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(6,8,16,0.7);
+  z-index: 300;
+  backdrop-filter: blur(4px);
+}
+.drawer-overlay.open { display: block; }
+
+.drawer {
+  position: fixed;
+  top: 0; left: -260px;
+  width: 260px;
+  height: 100vh;
+  background: var(--ink2);
+  border-right: 1px solid var(--line2);
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  transition: left .25s cubic-bezier(.4,0,.2,1);
+  overflow-y: auto;
+}
+.drawer.open { left: 0; }
+
+.drawer-close {
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 30px; height: 30px;
+  background: var(--ink4);
+  border: 1px solid var(--line2);
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--t1);
+  font-size: 14px;
+}
+
+/* ═══════════════════════════════════════════
+   MAIN CONTENT
+═══════════════════════════════════════════ */
+.main {
+  overflow-y: auto;
+  height: 100vh;
+  background:
+    radial-gradient(ellipse 600px 400px at 70% 0%, rgba(0,255,163,0.03) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 300px at 10% 80%, rgba(77,184,255,0.03) 0%, transparent 70%),
+    var(--ink);
+}
+
+.panel {
+  display: none;
+  padding: 44px 48px;
+  max-width: 900px;
+  animation: fadeUp .22s ease both;
+}
+.panel.active { display: block; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Panel header ── */
+.panel-eyebrow {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .22em;
+  color: var(--go);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.panel-eyebrow::before {
+  content: '';
+  width: 20px; height: 1px;
+  background: var(--go);
+  display: inline-block;
+}
+
+.panel-title {
+  font-family: var(--display);
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--t0);
+  line-height: 1.1;
+  margin-bottom: 10px;
+  letter-spacing: -.5px;
+}
+
+.panel-desc {
+  font-size: 14px;
+  color: var(--t1);
+  line-height: 1.8;
+  margin-bottom: 32px;
+  max-width: 620px;
+}
+
+/* ── Section label ── */
+.slabel {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .18em;
+  color: var(--t3);
+  text-transform: uppercase;
+  margin: 32px 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.slabel::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ── Info / Warn boxes ── */
+.info-box {
+  background: var(--sky-g);
+  border: 1px solid var(--sky-b);
+  border-radius: var(--r);
+  padding: 13px 16px;
+  font-size: 13px;
+  color: var(--sky);
+  margin-bottom: 24px;
+  line-height: 1.7;
+  position: relative;
+  padding-left: 42px;
+}
+.info-box::before {
+  content: 'i';
+  position: absolute;
+  left: 14px; top: 13px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--sky-b);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 11px;
+  color: var(--sky);
+  line-height: 16px;
+  text-align: center;
+}
+
+.warn-box {
+  background: var(--fire-g);
+  border: 1px solid var(--fire-b);
+  border-radius: var(--r);
+  padding: 13px 16px;
+  font-size: 13px;
+  color: var(--fire);
+  margin-bottom: 24px;
+  line-height: 1.7;
+  padding-left: 42px;
+  position: relative;
+}
+.warn-box::before {
+  content: '!';
+  position: absolute;
+  left: 14px; top: 13px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--fire-b);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--fire);
+  line-height: 16px;
+  text-align: center;
+}
+
+/* ── Cards ── */
+.card {
+  background: var(--ink2);
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+  padding: 16px 18px;
+  margin-bottom: var(--gap);
+  transition: border-color .15s;
+}
+.card:hover { border-color: var(--line2); }
+
+.card-go    { border-left: 2px solid var(--go);   background: linear-gradient(100deg, rgba(0,255,163,0.05) 0%, var(--ink2) 50%); }
+.card-sky   { border-left: 2px solid var(--sky);  background: linear-gradient(100deg, rgba(77,184,255,0.05) 0%, var(--ink2) 50%); }
+.card-fire  { border-left: 2px solid var(--fire); background: linear-gradient(100deg, rgba(255,185,48,0.05) 0%, var(--ink2) 50%); }
+.card-stop  { border-left: 2px solid var(--stop); background: linear-gradient(100deg, rgba(255,77,106,0.05) 0%, var(--ink2) 50%); }
+
+.card-heading {
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--t0);
+  margin-bottom: 6px;
+}
+.card-body { font-size: 13px; color: var(--t1); line-height: 1.75; }
+
+/* ── Grids ── */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--gap); }
+
+/* ── TF stack cards ── */
+.tf-stack { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--gap); margin-bottom: var(--gap); }
+
+.tf-card {
+  background: var(--ink2);
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+  padding: 20px 18px;
+  position: relative;
+  overflow: hidden;
+  transition: transform .2s, border-color .2s;
+}
+.tf-card:hover { transform: translateY(-2px); }
+
+.tf-card::after {
+  content: attr(data-tf);
+  position: absolute;
+  right: 14px; bottom: 10px;
+  font-family: var(--mono);
+  font-size: 40px;
+  font-weight: 700;
+  opacity: .05;
+  color: var(--t0);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.tf-card.c1 { border-top: 2px solid var(--sky);  }
+.tf-card.c2 { border-top: 2px solid var(--fire); }
+.tf-card.c3 { border-top: 2px solid var(--go);   }
+
+.tf-label {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.c1 .tf-label { color: var(--sky); }
+.c2 .tf-label { color: var(--fire); }
+.c3 .tf-label { color: var(--go); }
+
+.tf-time {
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 4px;
+  letter-spacing: -.5px;
+}
+.c1 .tf-time { color: var(--sky); }
+.c2 .tf-time { color: var(--fire); }
+.c3 .tf-time { color: var(--go); }
+
+.tf-role {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--t0);
+  margin-bottom: 10px;
+}
+.tf-detail { font-size: 12px; color: var(--t1); line-height: 1.65; }
+
+/* ── Stat block ── */
+.stat-block {
+  background: var(--ink2);
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+  padding: 18px;
+}
+.stat-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .14em;
+  color: var(--t2);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.stat-value {
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  letter-spacing: -.5px;
+}
+.stat-body { font-size: 12px; color: var(--t1); line-height: 1.65; }
+
+/* ── Checklist ── */
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.progress-text { font-family: var(--mono); font-size: 11px; color: var(--t1); }
+.reset-btn {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .08em;
+  color: var(--t2);
+  background: none;
+  border: 1px solid var(--line2);
+  border-radius: 5px;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: all .15s;
+  text-transform: uppercase;
+}
+.reset-btn:hover { border-color: var(--go-b); color: var(--go); }
+
+.progress-track {
+  height: 2px;
+  background: var(--ink5);
+  border-radius: 2px;
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--go2), var(--go));
+  border-radius: 2px;
+  transition: width .4s cubic-bezier(.4,0,.2,1);
+  width: 0%;
+  box-shadow: 0 0 8px var(--go-b);
+}
+
+.q-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: var(--r2);
+  border: 1px solid var(--line);
+  background: var(--ink2);
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all .2s;
+  user-select: none;
+}
+.q-item:hover { border-color: var(--line2); background: var(--ink3); }
+.q-item.done {
+  background: rgba(0,255,163,0.04);
+  border-color: var(--go-b);
+}
+
+.q-num {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--ink4);
+  border: 1px solid var(--line2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--t1);
+  flex-shrink: 0;
+  transition: all .2s;
+}
+.q-item.done .q-num {
+  background: var(--go);
+  border-color: var(--go);
+  color: #000;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(0,255,163,0.3);
+}
+
+.q-text { font-size: 13px; font-weight: 600; color: var(--t0); margin-bottom: 4px; transition: color .2s; }
+.q-item.done .q-text { color: var(--go); }
+.q-ans { font-size: 12px; color: var(--t2); line-height: 1.65; transition: color .2s; }
+.q-item.done .q-ans { color: rgba(0,255,163,0.5); }
+
+/* ── Pills ── */
+.pill {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .06em;
+  padding: 3px 10px;
+  border-radius: 99px;
+  margin: 3px 3px 3px 0;
+}
+.pg { background: var(--go-g);   color: var(--go);   border: 1px solid var(--go-b);   }
+.pb { background: var(--sky-g);  color: var(--sky);  border: 1px solid var(--sky-b);  }
+.pf { background: var(--fire-g); color: var(--fire); border: 1px solid var(--fire-b); }
+.ps { background: var(--stop-g); color: var(--stop); border: 1px solid var(--stop-b); }
+
+/* ── VS table ── */
+.vs-table {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--line);
+  border-radius: var(--r2);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.vs-col { background: var(--ink2); padding: 18px; }
+.vs-head {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.vs-head.bad  { color: var(--stop); }
+.vs-head.good { color: var(--go); }
+.vs-row {
+  font-size: 12px;
+  color: var(--t1);
+  line-height: 1.6;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.vs-row:last-child { border-bottom: none; }
+
+/* ── Rule cards ── */
+.rule-card {
+  background: var(--ink2);
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+  padding: 16px 18px;
+  margin-bottom: 10px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  transition: border-color .15s;
+}
+.rule-card:hover { border-color: var(--line2); }
+.rule-badge {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+.b-stop  { background: var(--stop-g); color: var(--stop); border: 1px solid var(--stop-b); }
+.b-do    { background: var(--go-g);   color: var(--go);   border: 1px solid var(--go-b);   }
+.b-risk  { background: var(--fire-g); color: var(--fire); border: 1px solid var(--fire-b); }
+.rule-head { font-size: 13px; font-weight: 600; color: var(--t0); margin-bottom: 5px; }
+.rule-body { font-size: 12px; color: var(--t1); line-height: 1.75; }
+
+/* ── Asset hero ── */
+.asset-hero {
+  background: var(--ink2);
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+  padding: 22px 22px 18px;
+  margin-bottom: var(--gap);
+  position: relative;
+  overflow: hidden;
+  transition: border-color .2s;
+}
+.asset-hero:hover { border-color: var(--line2); }
+.asset-hero::after {
+  content: attr(data-asset);
+  position: absolute;
+  right: 18px; top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--display);
+  font-size: 72px;
+  font-weight: 800;
+  opacity: .03;
+  color: var(--t0);
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -2px;
+}
+.asset-name { font-family: var(--display); font-size: 20px; font-weight: 800; color: var(--t0); margin-bottom: 4px; letter-spacing: -.3px; }
+.asset-tag  { font-family: var(--mono); font-size: 9px; color: var(--t2); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 12px; }
+.asset-desc { font-size: 13px; color: var(--t1); line-height: 1.75; margin-bottom: 14px; max-width: 540px; }
+
+/* ── Timeline ── */
+.timeline { position: relative; margin-bottom: 24px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 19px; top: 30px; bottom: 30px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--sky-b), var(--fire-b), var(--go-b), var(--line));
+}
+.tl-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 14px 0;
+  position: relative;
+}
+.tl-dot {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--ink2);
+  border: 1px solid var(--line2);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--t2);
+  z-index: 1;
+  text-align: center;
+  line-height: 1.3;
+}
+.tl-item:nth-child(1) .tl-dot { border-color: var(--sky-b);  color: var(--sky);  }
+.tl-item:nth-child(2) .tl-dot { border-color: var(--fire-b); color: var(--fire); }
+.tl-item:nth-child(3) .tl-dot { border-color: var(--go-b);   color: var(--go);   }
+.tl-item:nth-child(4) .tl-dot { border-color: var(--line2);  color: var(--t2);   }
+.tl-content { padding-top: 4px; }
+.tl-time { font-family: var(--mono); font-size: 9px; color: var(--t3); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+.tl-head { font-size: 13px; font-weight: 600; color: var(--t0); margin-bottom: 4px; }
+.tl-body { font-size: 12px; color: var(--t1); line-height: 1.65; }
+
+/* ── Divider ── */
+.divider { height: 1px; background: var(--line); margin: 28px 0; }
+
+/* ═══════════════════════════════════════════
+   MOBILE BOTTOM NAV
+═══════════════════════════════════════════ */
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(13,17,32,0.97);
+  border-top: 1px solid var(--line);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: 200;
+  padding: 0 0 max(8px, env(safe-area-inset-bottom));
+}
+.bnav-inner {
+  display: flex;
+  justify-content: space-around;
+}
+.bnav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 10px 8px 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--t2);
+  transition: color .15s;
+  font-family: var(--display);
+  font-size: 10px;
+  font-weight: 500;
+  min-width: 64px;
+}
+.bnav-btn.active { color: var(--go); }
+.bnav-icon {
+  width: 22px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+}
+.bnav-icon svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+═══════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    height: auto;
+  }
+  .sidebar { display: none; }
+  .main {
+    height: auto;
+    min-height: 100vh;
+    padding-top: 56px;
+    padding-bottom: 80px;
+  }
+  .panel {
+    padding: 24px 18px 32px;
+  }
+  .panel-title { font-size: 26px; }
+  .tf-stack { grid-template-columns: 1fr; }
+  .g2 { grid-template-columns: 1fr; }
+  .g3 { grid-template-columns: 1fr; }
+  .vs-table { grid-template-columns: 1fr; }
+  .mobile-bar { display: flex; }
+  .mobile-bottom-nav { display: block; }
+}
+
+@media (max-width: 600px) {
+  .panel { padding: 20px 14px 28px; }
+  .panel-title { font-size: 22px; }
+  .slabel { margin: 22px 0 12px; }
+  .card { padding: 14px 15px; }
+  .rule-card { flex-direction: column; gap: 8px; }
+  .asset-hero::after { display: none; }
+  .tl-item { gap: 12px; }
+  .tl-dot { width: 34px; height: 34px; font-size: 7px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ MOBILE TOP BAR ══ -->
+<div class="mobile-bar">
+  <div class="mobile-logo">
+    <div class="brand-diamond" style="width:7px;height:7px;background:var(--go);transform:rotate(45deg);box-shadow:0 0 10px var(--go-b)"></div>
+    <div class="mobile-title">Scalp Framework</div>
+  </div>
+  <button class="hamburger" id="hamburger-btn" onclick="openDrawer()">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+
+<!-- ══ MOBILE DRAWER ══ -->
+<div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="mobile-drawer">
+  <button class="drawer-close" onclick="closeDrawer()">✕</button>
+
+  <div class="sidebar-header" style="padding-top:50px">
+    <div class="brand-mark">
+      <div class="brand-diamond"></div>
+      <div class="brand-label">Scalp Framework</div>
+    </div>
+    <div class="sidebar-title">Step Index<br>V25 · V50</div>
+    <div class="sidebar-sub">1H → 15min → 1/5min</div>
+  </div>
+
+  <nav class="nav" id="drawer-nav">
+    <div class="nav-section">Analysis</div>
+    <button class="nav-item active" data-panel="tf" onclick="showMobile('tf',this)">
+      <span class="nav-pip"></span> Timeframe stack
+    </button>
+    <button class="nav-item" data-panel="checklist" onclick="showMobile('checklist',this)">
+      <span class="nav-pip"></span> Pre-trade checklist
+    </button>
+    <button class="nav-item" data-panel="bias" onclick="showMobile('bias',this)">
+      <span class="nav-pip"></span> Bias control
+    </button>
+    <div class="nav-section">Reference</div>
+    <button class="nav-item" data-panel="assets" onclick="showMobile('assets',this)">
+      <span class="nav-pip"></span> Asset guide
+    </button>
+    <button class="nav-item" data-panel="rules" onclick="showMobile('rules',this)">
+      <span class="nav-pip"></span> Session rules
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">Open in any browser · Works offline</div>
+</div>
+
+<!-- ══ DESKTOP SHELL ══ -->
+<div class="shell">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-mark">
+        <div class="brand-diamond"></div>
+        <div class="brand-label">Scalp Framework</div>
+      </div>
+      <div class="sidebar-title">Step Index<br>V25 · V50</div>
+      <div class="sidebar-sub">1H → 15min → 1/5min</div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-section">Analysis</div>
+      <button class="nav-item active" onclick="show('tf',this)">
+        <span class="nav-pip"></span> Timeframe stack
+      </button>
+      <button class="nav-item" onclick="show('checklist',this)">
+        <span class="nav-pip"></span> Pre-trade checklist
+      </button>
+      <button class="nav-item" onclick="show('bias',this)">
+        <span class="nav-pip"></span> Bias control
+      </button>
+      <div class="nav-section">Reference</div>
+      <button class="nav-item" onclick="show('assets',this)">
+        <span class="nav-pip"></span> Asset guide
+      </button>
+      <button class="nav-item" onclick="show('rules',this)">
+        <span class="nav-pip"></span> Session rules
+      </button>
+    </nav>
+    <div class="sidebar-footer">Open in any browser · Works offline</div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- ══ TIMEFRAMES ══ -->
+    <section id="tf" class="panel active">
+      <div class="panel-eyebrow">Framework</div>
+      <div class="panel-title">Timeframe stack</div>
+      <div class="panel-desc">Your swing concepts shrink by 10×. BOS, MSS, FVG, OB, Breaker, liquidity sweeps — identical. You already know the language. You are just reading a faster book.</div>
+
+      <div class="info-box">The same patterns on Daily / 4H / 15min form identically on 1H / 15min / 1min. Markets are fractal. Your edge transfers completely.</div>
+
+      <div class="slabel">The 3-layer stack</div>
+      <div class="tf-stack">
+        <div class="tf-card c1" data-tf="1H">
+          <div class="tf-label">Context</div>
+          <div class="tf-time">1H</div>
+          <div class="tf-role">Your new "Daily"</div>
+          <div class="tf-detail">Mark Range High / Low. Identify trend. Find major BOS, MSS, key OBs. Determines buy-only or sell-only. Never skip this.</div>
+        </div>
+        <div class="tf-card c2" data-tf="15M">
+          <div class="tf-label">Confirmation</div>
+          <div class="tf-time">15min</div>
+          <div class="tf-role">Your new "4H"</div>
+          <div class="tf-detail">Confirm the bias. Mark MSS, FVGs, OBs, Breakers. Identify liquidity. This is your sniper scope — main analysis frame.</div>
+        </div>
+        <div class="tf-card c3" data-tf="1M">
+          <div class="tf-label">Execution</div>
+          <div class="tf-time">1–5min</div>
+          <div class="tf-role">Your new "15min"</div>
+          <div class="tf-detail">Execution only. Sweep → MSS → pullback to FVG/OB/Breaker → enter. Nothing else happens on this timeframe.</div>
+        </div>
+      </div>
+
+      <div class="slabel">Why these timeframes</div>
+      <div class="g2">
+        <div class="card card-sky">
+          <div class="card-heading">1H gives full picture</div>
+          <div class="card-body">60 mins per candle = clean swing highs/lows without noise. Reliable structure, comparable to Daily for swing trading. Always start here.</div>
+        </div>
+        <div class="card card-fire">
+          <div class="card-heading">15min defines precise zones</div>
+          <div class="card-body">FVGs visible and well-defined. OBs clear. Not too noisy, not too slow. Draw everything that matters on this frame.</div>
+        </div>
+        <div class="card card-go">
+          <div class="card-heading">1min / 5min sharpens entry</div>
+          <div class="card-body">Enter at the top of the FVG, not the bottom. Tighter SL, better RR. Use 5min on Step Index, 1min on V25/V50.</div>
+        </div>
+        <div class="card card-stop">
+          <div class="card-heading">What to never do</div>
+          <div class="card-body">Going below 1min — pure noise. Skipping 15min confirmation. Switching timeframe mid-session because price moved against you.</div>
+        </div>
+      </div>
+
+      <div class="slabel">Realistic targets per scalp</div>
+      <div class="g3">
+        <div class="stat-block">
+          <div class="stat-label">Step Index</div>
+          <div class="stat-value" style="color:var(--go)">50–120</div>
+          <div class="stat-body">pts per trade. Fixed step = predictable targets. Best for building the habit first.</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-label">Volatility 25</div>
+          <div class="stat-value" style="color:var(--sky)">60–150</div>
+          <div class="stat-body">pts per trade. Smooth structure. Reliable 1H context. Primary live-market asset.</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-label">Volatility 50</div>
+          <div class="stat-value" style="color:var(--fire)">80–200</div>
+          <div class="stat-body">pts per trade. Bigger swings, wider stops. Reduce lot size. Master Step + V25 first.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CHECKLIST ══ -->
+    <section id="checklist" class="panel">
+      <div class="panel-eyebrow">Pre-trade</div>
+      <div class="panel-title">Checklist</div>
+      <div class="panel-desc">Click each item as you complete it. All 10 must be green before entering any trade. Reset before every new setup — not every session, every setup.</div>
+
+      <div class="progress-header">
+        <div class="progress-text" id="prog-label">0 / 10 answered</div>
+        <button class="reset-btn" onclick="resetChecklist()">↺ Reset</button>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+
+      <div class="slabel">Step 1 — 1H context</div>
+
+      <div class="q-item" onclick="toggleQ(this)">
+        <div class="q-num">1</div>
+        <div>
+          <div class="q-text">Is the 1H trend clearly bullish or bearish?</div>
+          <div class="q-ans">Look at the last 3–5 swings. HH/HL = bullish. LH/LL = bearish. If ranging — close the chart and wait.</div>
+        </div>
+      </div>
+
+      <div class="q-item" onclick="toggleQ(this)">
+        <div class="q-num">2</div>
+        <div>
+          <div class="q-text">Where is the nearest untouched 1H liquidity?</div>
+          <div class="q-ans">Mark the most recent equal highs or lows on the 1H. That is where price is heading — your target zone.</div>
+        </div>
+      </div>
+
+      <div class="q-item" onclick="toggleQ(this)">
+        <div class="q-num">3</div>
+        <div>
+          <div class="q-text">Has price swept a liquidity zone on 1H recently?</div>
+          <div class="q-ans">If yes — reversal is more likely now. If no — price may still run toward $$$ before turning. This shapes the bias.</div>
+        </div>
+      </div>
+
+      <div class="slabel">Step 2 — 15min confirmation</div>
+
+      <div class="q-item" onclick="toggleQ(this)">
+        <div class="q-num">4</div>
+        <div>
+          <div class="q-text">Does 15min structure agree with 1H direction?</div>
+          <div class="q-ans">If 1H says bullish, 15min must also be bullish or have just had an MSS upward. Any conflict = no trade.</div>
+        </div>
+      </div>
+
+      <div class="q-item" onclick="toggleQ(this)">
+        <div class="q-num">5</div>
+        <div>
+          <div class="q-text">Is there a clean FVG, OB or Breaker on the 15min?</div>
+          <div class="q-ans">Must be clearly defined. If you are unsure it is a zone — it is not a zone. Wait for clarity.</div>
+        </div>
+      </div>
+
+      <div class="q-item" onclick="toggleQ(this)">
+        <div class="q-num">6</div>
+        <div>
+          <div class="q-text">Is the zone still valid — not already mitigated?</div>
+          <div class="q-ans">If price has already closed inside the FVG/OB, the zone is used up. Find a fresh one.</div>
+        </div>
+      </div>
+
+      <div class="slabel">Step 3 — Execution triggers</div>
+
+      <div class="q-item" onclick="toggleQ(this)">
+        <div class="q-num">7</div>
+        <div>
+          <div class="q-text">Has a liquidity sweep happened on the lower TF?</div>
+          <div class="q-ans">Price must have swept below a swing low (buy) or above a swing high (sell) on 5min/1min. No sweep = no entry.</div>
+        </div>
+      </div>
+
+      <div class="q-item" onclick="toggleQ(this)">
+        <div class="q-num">8</div>
+        <div>
+          <div class="q-text">Has a valid MSS candle CLOSED after the sweep?</div>
+          <div class="q-ans">A candle must CLOSE beyond the opposing swing — wick-only does not count. Wait for the close. Non-negotiable.</div>
+        </div>
+      </div>
+
+      <div class="q-item" onclick="toggleQ(this)">
+        <div class="q-num">9</div>
+        <div>
+          <div class="q-text">Is price pulling back into the FVG / OB / Breaker now?</div>
+          <div class="q-ans">After the MSS, wait for price to retrace into the zone. Do not chase. The pullback is your entry.</div>
+        </div>
+      </div>
+
+      <div class="slabel">Step 4 — Risk gate</div>
+
+      <div class="q-item" onclick="toggleQ(this)">
+        <div class="q-num">10</div>
+        <div>
+          <div class="q-text">Is the risk:reward at least 1:2 with a logical stop?</div>
+          <div class="q-ans">SL just below swept low (buy). TP at nearest 1H liquidity. Measure before entering. Below 1:2 RR — skip entirely.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ BIAS ══ -->
+    <section id="bias" class="panel">
+      <div class="panel-eyebrow">Psychology</div>
+      <div class="panel-title">Bias control</div>
+      <div class="panel-desc">Bias is the #1 killer of scalpers. You want to buy, so you only see reasons to buy. These questions remove it systematically before you touch the execution frame.</div>
+
+      <div class="warn-box">Before every session: commit to ONE direction based on the 1H. Write it down. Do not flip mid-session unless the 1H clearly invalidates your bias with a full structure shift.</div>
+
+      <div class="slabel">5 questions before touching a chart</div>
+
+      <div class="card card-sky">
+        <div class="card-heading">1. "What is price doing — not what do I want it to do?"</div>
+        <div class="card-body">Before drawing anything, look at the last 10 candles on the 1H fresh. Describe the action out loud: "Price is making lower highs and lower lows." This forces objectivity.</div>
+      </div>
+      <div class="card card-sky">
+        <div class="card-heading">2. "Where is the nearest untouched liquidity?"</div>
+        <div class="card-body">Mark $$$ zones before deciding direction. Price is a magnet for liquidity. Let the liquidity map guide the bias — not your gut feeling.</div>
+      </div>
+      <div class="card card-sky">
+        <div class="card-heading">3. "Would I take this trade if it pointed the opposite direction?"</div>
+        <div class="card-body">If looking to buy — ask: if this same structure pointed to a sell, would you still take it? If no — you are being selective. That is bias. Walk away.</div>
+      </div>
+      <div class="card card-sky">
+        <div class="card-heading">4. "Am I already in a trade right now?"</div>
+        <div class="card-body">If you have an open position, close the chart or look only at management levels. Watching a live trade while analysing clouds judgement on both.</div>
+      </div>
+      <div class="card card-sky">
+        <div class="card-heading">5. "How many trades have I taken this session?"</div>
+        <div class="card-body">After 2 losses — stop immediately, do not trade again this session. After a win — wait for the next full setup. Overtrading is bias in disguise.</div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="slabel">Biased vs objective thinking</div>
+
+      <div class="vs-table">
+        <div class="vs-col">
+          <div class="vs-head bad">✗ Biased — avoid</div>
+          <div class="vs-row">"Price is near my zone, it will bounce"</div>
+          <div class="vs-row">"That wick looks like a sweep to me"</div>
+          <div class="vs-row">"MSS is almost there — close enough"</div>
+          <div class="vs-row">"I missed the entry, I'll enter here"</div>
+          <div class="vs-row">"Same setup that worked yesterday"</div>
+          <div class="vs-row">"I just need to recover my last loss"</div>
+        </div>
+        <div class="vs-col">
+          <div class="vs-head good">✓ Objective — think this</div>
+          <div class="vs-row">"Is there a confirmed candle close MSS yet?"</div>
+          <div class="vs-row">"Did a candle CLOSE beyond the sweep level?"</div>
+          <div class="vs-row">"MSS not confirmed. I wait. Rules are rules."</div>
+          <div class="vs-row">"Entry passed. Next setup only."</div>
+          <div class="vs-row">"Each setup is independent. What does THIS show?"</div>
+          <div class="vs-row">"The market doesn't know what I lost."</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ ASSETS ══ -->
+    <section id="assets" class="panel">
+      <div class="panel-eyebrow">Reference</div>
+      <div class="panel-title">Asset guide</div>
+      <div class="panel-desc">Each instrument has a different personality. Start with Step Index, build confidence, move to V25. Only add V50 once consistently profitable on the first two.</div>
+
+      <div class="asset-hero" data-asset="STEP">
+        <div class="asset-name">Step Index</div>
+        <div class="asset-tag">Recommended first — build the habit here</div>
+        <div class="asset-desc">Moves in fixed step sizes which creates the cleanest mechanical structure of all synthetic indices. FVGs perfectly defined. MSS signals unambiguous. Build your scalping discipline here.</div>
+        <div>
+          <span class="pill pg">Clean FVGs</span>
+          <span class="pill pg">Fixed step = predictable</span>
+          <span class="pill pg">Low noise</span>
+          <span class="pill pf">Slower moves</span>
+        </div>
+      </div>
+
+      <div class="g2" style="margin-bottom:20px">
+        <div class="card">
+          <div class="card-heading">Timeframe stack</div>
+          <div class="card-body" style="font-family:var(--mono);font-size:12px;color:var(--go);margin-bottom:8px">1H → 15min → 5min</div>
+          <div class="card-body">5min execution is smoother on Step Index. Fixed step nature makes 1min choppy.</div>
+        </div>
+        <div class="card">
+          <div class="card-heading">Target per scalp</div>
+          <div class="stat-value" style="color:var(--go);font-size:22px;margin:6px 0">50–120 pts</div>
+          <div class="card-body">SL: just below swept low (typically 20–40 pts). RR of 1:2.5 to 1:3 very achievable.</div>
+        </div>
+      </div>
+
+      <div class="asset-hero" data-asset="V25">
+        <div class="asset-name">Volatility 25 (1s)</div>
+        <div class="asset-tag">Primary live asset — best balance of speed and structure</div>
+        <div class="asset-desc">Fast enough for solid scalping moves in a 1–2 hour session, structured enough that 15min FVGs and OBs hold well. The 1H range is very reliable. This should be your main live instrument.</div>
+        <div>
+          <span class="pill pb">Reliable 1H structure</span>
+          <span class="pill pb">Clean FVG quality</span>
+          <span class="pill pg">Active 24/7</span>
+          <span class="pill pf">Can spike suddenly</span>
+        </div>
+      </div>
+
+      <div class="g2" style="margin-bottom:20px">
+        <div class="card">
+          <div class="card-heading">Timeframe stack</div>
+          <div class="card-body" style="font-family:var(--mono);font-size:12px;color:var(--sky);margin-bottom:8px">1H → 15min → 1min</div>
+          <div class="card-body">1min execution gives precise entries within the 15min FVG. Moves fast enough to justify 1min.</div>
+        </div>
+        <div class="card">
+          <div class="card-heading">Target per scalp</div>
+          <div class="stat-value" style="color:var(--sky);font-size:22px;margin:6px 0">60–150 pts</div>
+          <div class="card-body">SL below swept wick on 1min (25–50 pts). Target nearest 1H liquidity level for TP.</div>
+        </div>
+      </div>
+
+      <div class="asset-hero" data-asset="V50">
+        <div class="asset-name">Volatility 50 (1s)</div>
+        <div class="asset-tag">Advanced — master Step + V25 first</div>
+        <div class="asset-desc">Bigger moves but bigger noise. 15min FVGs valid but can be aggressively pierced before respecting. Not a beginner scalping asset. Only approach this once consistently profitable on Step and V25.</div>
+        <div>
+          <span class="pill pf">Bigger targets</span>
+          <span class="pill pf">Wider stops needed</span>
+          <span class="pill ps">More 1min noise</span>
+          <span class="pill pg">Strong trending moves</span>
+        </div>
+      </div>
+
+      <div class="g2">
+        <div class="card">
+          <div class="card-heading">Timeframe stack</div>
+          <div class="card-body" style="font-family:var(--mono);font-size:12px;color:var(--fire);margin-bottom:8px">1H → 15min → 5min</div>
+          <div class="card-body">Use 5min for execution on V50. 1min too noisy — you will be stopped out before setup plays out.</div>
+        </div>
+        <div class="card">
+          <div class="card-heading">Target per scalp</div>
+          <div class="stat-value" style="color:var(--fire);font-size:22px;margin:6px 0">80–200 pts</div>
+          <div class="card-body">SL below swept low on 5min (50–80 pts). Reduce lot size vs V25 to maintain same % risk.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ RULES ══ -->
+    <section id="rules" class="panel">
+      <div class="panel-eyebrow">Discipline</div>
+      <div class="panel-title">Session rules</div>
+      <div class="panel-desc">These are not suggestions. Read them before every session. They will save your account more than any entry technique ever will.</div>
+
+      <div class="slabel">Hard rules — non-negotiable</div>
+
+      <div class="rule-card">
+        <span class="rule-badge b-stop">Stop</span>
+        <div class="rule-content">
+          <div class="rule-head">Maximum 2 losses per session — then close the platform</div>
+          <div class="rule-body">Two losses means the market is not behaving as your analysis predicted. That is information. A third trade is emotion, not analysis. Close the charts and return next session.</div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <span class="rule-badge b-stop">Stop</span>
+        <div class="rule-content">
+          <div class="rule-head">Never move your stop loss wider once placed</div>
+          <div class="rule-body">The stop was placed when you were calm and objective. Moving it wider means you are now hoping — not trading. SL is set once and does not move outward. Period.</div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <span class="rule-badge b-do">Always</span>
+        <div class="rule-content">
+          <div class="rule-head">Set SL and TP before entering — every single trade</div>
+          <div class="rule-body">No SL = no trade. Enter both levels before you click buy or sell. This removes emotion from exit decisions entirely. You decided when calm — let that stand.</div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <span class="rule-badge b-do">Always</span>
+        <div class="rule-content">
+          <div class="rule-head">After a win — wait 15 minutes before the next</div>
+          <div class="rule-body">Euphoria after a win is as dangerous as anger after a loss. Take 15 minutes, record the trade, then look at the chart fresh with zero emotion.</div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <span class="rule-badge b-risk">Risk</span>
+        <div class="rule-content">
+          <div class="rule-head">Maximum 1% of account per scalp trade</div>
+          <div class="rule-body">More trades per session = faster account destruction on bad days at 2% risk. Drop to 1% for scalping. Use 0.5% on Step Index while learning the mechanics.</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="slabel">1–2 hour session structure</div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot">0–10<br>min</div>
+          <div class="tl-content">
+            <div class="tl-time">Orientation · 1H chart only</div>
+            <div class="tl-head">Mark Range H/L. Identify trend. Write your bias.</div>
+            <div class="tl-body">Mark key FVGs or OBs on the 1H. Decide: buy session or sell session. Write it down. Do not touch the execution timeframe yet.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">10–30<br>min</div>
+          <div class="tl-content">
+            <div class="tl-time">Observation · 15min chart</div>
+            <div class="tl-head">Watch for setup formation. Mark zones. Do not trade.</div>
+            <div class="tl-body">Watch 15min for BOS/MSS development. Mark your FVG and OB zones. Wait for a liquidity sweep to begin forming. You are still reading the chart.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">30–90<br>min</div>
+          <div class="tl-content">
+            <div class="tl-time">Execution · 1min or 5min</div>
+            <div class="tl-head">Take only valid setups that pass all 10 checklist items.</div>
+            <div class="tl-body">Maximum 2–3 trades in this window. Quality over quantity. One perfect trade beats five rushed ones. No valid setup = valid result.</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">Final<br>20min</div>
+          <div class="tl-content">
+            <div class="tl-time">Journal and close</div>
+            <div class="tl-head">No new trades. Record everything. Close the platform.</div>
+            <div class="tl-body">For every trade: asset, direction, trigger, SL level, TP level, result, one sentence on improvement. The journal is where you actually get better.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ══ MOBILE BOTTOM NAV ══ -->
+<div class="mobile-bottom-nav">
+  <div class="bnav-inner">
+    <button class="bnav-btn active" data-panel="tf" onclick="showMobile('tf',this)">
+      <div class="bnav-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      </div>
+      Stack
+    </button>
+    <button class="bnav-btn" data-panel="checklist" onclick="showMobile('checklist',this)">
+      <div class="bnav-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      </div>
+      Checklist
+    </button>
+    <button class="bnav-btn" data-panel="bias" onclick="showMobile('bias',this)">
+      <div class="bnav-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      Bias
+    </button>
+    <button class="bnav-btn" data-panel="assets" onclick="showMobile('assets',this)">
+      <div class="bnav-icon">
+        <svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+      </div>
+      Assets
+    </button>
+    <button class="bnav-btn" data-panel="rules" onclick="showMobile('rules',this)">
+      <div class="bnav-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      Rules
+    </button>
+  </div>
+</div>
+
+<script>
+// ── Desktop nav ───────────────────────────────
+function show(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sidebar .nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  document.querySelector('.main').scrollTop = 0;
+}
+
+// ── Mobile nav (bottom bar + drawer) ─────────
+function showMobile(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  // bottom nav
+  document.querySelectorAll('.bnav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.bnav-btn[data-panel="' + id + '"]').forEach(b => b.classList.add('active'));
+
+  // drawer nav
+  document.querySelectorAll('#drawer-nav .nav-item').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('#drawer-nav .nav-item[data-panel="' + id + '"]').forEach(b => b.classList.add('active'));
+
+  closeDrawer();
+  window.scrollTo(0, 0);
+}
+
+// ── Drawer ────────────────────────────────────
+function openDrawer() {
+  document.getElementById('mobile-drawer').classList.add('open');
+  document.getElementById('drawer-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeDrawer() {
+  document.getElementById('mobile-drawer').classList.remove('open');
+  document.getElementById('drawer-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── Checklist ─────────────────────────────────
+function toggleQ(el) {
+  el.classList.toggle('done');
+  const num = el.querySelector('.q-num');
+  if (el.classList.contains('done')) {
+    num.textContent = '✓';
+  } else {
+    const all = document.querySelectorAll('.q-item');
+    num.textContent = Array.from(all).indexOf(el) + 1;
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = document.querySelectorAll('.q-item').length;
+  const done  = document.querySelectorAll('.q-item.done').length;
+  document.getElementById('prog-fill').style.width = (done / total * 100) + '%';
+  document.getElementById('prog-label').textContent = done + ' / ' + total + ' answered';
+}
+
+function resetChecklist() {
+  document.querySelectorAll('.q-item').forEach((el, i) => {
+    el.classList.remove('done');
+    el.querySelector('.q-num').textContent = i + 1;
+  });
+  updateProgress();
+}
+</script>
+</body>
+</html>
